@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Slack Emoji Analytics",
+  "version": "1.0.0",
+  "description": "Slackのカスタム絵文字ページに登録数ランキングと人物別一覧を追加します",
+  "content_scripts": [
+    {
+      "matches": ["https://*.slack.com/customize/emoji*", "https://*.slack.com/customize*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ]
+}

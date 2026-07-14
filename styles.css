@@ -1,0 +1,241 @@
+/* Slack Emoji Analytics */
+
+#sea-panel {
+  --sea-cell: 72px;
+  margin: 16px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-family: Slack-Lato, "Noto Sans JP", sans-serif;
+  color: #1d1c1d;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- ヘッダー ---- */
+.sea-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.sea-title { font-size: 18px; font-weight: 900; }
+.sea-stats { color: #616061; font-size: 13px; }
+.sea-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-left: auto;
+}
+.sea-btn {
+  padding: 4px 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sea-btn:hover { background: #f4f4f4; }
+
+/* ---- 本体 2カラム ---- */
+.sea-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .sea-body { grid-template-columns: 1fr; }
+}
+
+.sea-section-title {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+/* ---- ランキング ---- */
+.sea-ranking {
+  height: 480px; /* JSで上書き。右下ハンドルをドラッグで可変 */
+  overflow-y: auto;
+  resize: vertical;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 8px;
+}
+.sea-rank-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  overflow: hidden;
+}
+.sea-rank-row:hover { background: #f4f8ff; }
+.sea-rank-row.sea-selected { background: #e8f0fe; font-weight: 700; }
+.sea-rank-pos { width: 26px; text-align: center; flex-shrink: 0; }
+.sea-rank-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  z-index: 1;
+}
+.sea-rank-count { font-variant-numeric: tabular-nums; font-weight: 700; z-index: 1; }
+.sea-rank-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: #36c5f0;
+  border-radius: 2px;
+  opacity: 0.7;
+}
+
+/* ---- グリッド ---- */
+.sea-grid-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sea-grid-header .sea-section-title { margin: 0; flex: 1; }
+.sea-search {
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 13px;
+  width: 180px;
+}
+.sea-sort {
+  padding: 4px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.sea-size {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+.sea-size input[type="range"] { width: 110px; }
+
+/* ---- 全画面モード ---- */
+#sea-panel.sea-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#sea-panel.sea-fullscreen .sea-body {
+  flex: 1;
+  min-height: 0;
+}
+#sea-panel.sea-fullscreen .sea-ranking {
+  height: 100% !important;
+  resize: none;
+}
+#sea-panel.sea-fullscreen .sea-grid-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+#sea-panel.sea-fullscreen .sea-grid {
+  flex: 1;
+  height: auto !important;
+  resize: none;
+}
+
+.sea-grid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--sea-cell, 72px), 1fr));
+  gap: 4px;
+  height: 480px; /* JSで上書き。右下ハンドルをドラッグで可変 */
+  align-content: start;
+  overflow-y: auto;
+  resize: vertical;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 8px;
+}
+.sea-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 2px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.sea-cell:hover { background: #f4f8ff; }
+.sea-cell.sea-copied { background: #d3f0d3; }
+.sea-cell img {
+  width: calc(var(--sea-cell, 72px) * 0.45);
+  height: calc(var(--sea-cell, 72px) * 0.45);
+  object-fit: contain;
+}
+/* セルが小さいときは名前を隠して密度を上げる */
+.sea-grid.sea-tiny .sea-cell-name { display: none; }
+.sea-grid.sea-tiny .sea-cell { padding: 2px; }
+.sea-alias-label { font-size: 24px; line-height: 32px; }
+.sea-cell-name {
+  font-size: 10px;
+  color: #616061;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sea-cell.sea-alias .sea-cell-name { color: #a0a0a0; font-style: italic; }
+
+/* ---- ローディング / エラー ---- */
+.sea-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px;
+  font-size: 14px;
+  color: #616061;
+}
+.sea-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #ddd;
+  border-top-color: #36c5f0;
+  border-radius: 50%;
+  animation: sea-spin 0.8s linear infinite;
+}
+@keyframes sea-spin { to { transform: rotate(360deg); } }
+.sea-progressbar {
+  width: 240px;
+  height: 6px;
+  background: #eee;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.sea-progressbar-fill {
+  height: 100%;
+  background: #36c5f0;
+  transition: width 0.2s;
+}
+.sea-error {
+  color: #c0392b;
+  padding: 12px;
+  font-size: 14px;
+}
