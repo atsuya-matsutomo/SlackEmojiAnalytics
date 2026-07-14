@@ -31,6 +31,9 @@ Slack のカスタム絵文字ページ（`https://<workspace>.slack.com/customi
 Chrome ウェブストアには公開していないため、デベロッパーモードで読み込みます。
 
 1. このリポジトリをクローン（またはダウンロード）する
+   ```sh
+   git clone https://github.com/atsuya-matsutomo/SlackEmojiAnalytics.git
+   ```
 2. Chrome で `chrome://extensions` を開く
 3. 右上の「デベロッパーモード」を ON にする
 4. 「パッケージ化されていない拡張機能を読み込む」→ このフォルダを選択
